@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-30",
+  "teaching": [
+    {
+      "tool": "x_metrics",
+      "goal": "读取已绑定 X 账号的粉丝数、关注数和帖子总数",
+      "attempts": [
+        {
+          "time": "2026-12-30T14:39:19.204396+00:00",
+          "attempt": 1,
+          "passed": true,
+          "actions": [
+            "read",
+            "view"
+          ],
+          "errors": [],
+          "policy_sha256": "baa6d12d4b4aeb02822090bc543b912ed428d450fa99e79598745b6da0667545"
+        }
+      ],
+      "verified_at": "2026-12-30T14:40:51.333308+00:00",
+      "version": 1,
+      "fields": [
+        "account_id",
+        "followers",
+        "following",
+        "name",
+        "posts",
+        "username"
+      ],
+      "matched_independent_reading": true
+    },
+    {
+      "tool": "youtube_metrics",
+      "goal": "读取本人 YouTube 频道的订阅人数、近28天观看次数、观看小时和订阅净增长",
+      "attempts": [
+        {
+          "time": "2026-12-30T14:41:05.823625+00:00",
+          "attempt": 1,
+          "passed": false,
+          "actions": [
+            "menu"
+          ],
+          "errors": [
+            "Step 1: expected one visible match per selector"
+          ],
+          "policy_sha256": "6e387352802882ef70b6ac2fb1013c811a7b35704f93ea7e2a28b9639a9cd920"
+        },
+        {
+          "time": "2026-12-30T14:42:14.785392+00:00",
+          "attempt": 2,
+          "passed": false,
+          "actions": [
+            "menu"
+          ],
+          "errors": [
+            "Step 1: expected one visible match per selector"
+          ],
+          "policy_sha256": "6e387352802882ef70b6ac2fb1013c811a7b35704f93ea7e2a28b9639a9cd920"
+        },
+        {
+          "time": "2026-12-30T14:43:33.099839+00:00",
+          "attempt": 3,
+          "passed": true,
+          "actions": [
+            "menu",
+            "follow",
+            "read",
+            "view"
+          ],
+          "errors": [],
+          "policy_sha256": "6e387352802882ef70b6ac2fb1013c811a7b35704f93ea7e2a28b9639a9cd920"
+        }
+      ],
+      "verified_at": "2026-12-30T14:43:45.422699+00:00",
+      "version": 1,
+      "fields": [
+        "account_id",
+        "followers",
+        "name",
+        "net_28d",
+        "views_28d",
+        "watch_hours_28d"
+      ],
+      "matched_independent_reading": true
+    }
+  ],
+  "registry": {
+    "protocol": "2025-11-25",
+    "events": [
+      {
+        "at": "2026-12-30T14:39:35.465588+00:00",
+        "reason": "initialize",
+        "tools": []
+      },
+      {
+        "at": "2026-12-30T14:40:52.350267+00:00",
+        "reason": "list_changed",
+        "tools": [
+          "x_metrics"
+        ]
+      },
+      {
+        "at": "2026-12-30T14:43:45.533155+00:00",
+        "reason": "list_changed",
+        "tools": [
+          "x_metrics",
+          "youtube_metrics"
+        ]
+      }
+    ]
+  },
+  "consumer": {
+    "started_at_utc": "2026-12-30T14:44:48.985747+00:00",
+    "protocol_version": "2025-11-25",
+    "discovered_tools": [
+      "x_metrics",
+      "youtube_metrics"
+    ],
+    "called_tools": [
+      "x_metrics",
+      "youtube_metrics"
+    ],
+    "calls": [
+      {
+        "name": "x_metrics",
+        "isError": false,
+        "elapsed_seconds": 0.812
+      },
+      {
+        "name": "youtube_metrics",
+        "isError": false,
+        "elapsed_seconds": 13.336
+      }
+    ],
+    "ended_at_utc": "2026-12-30T14:45:18.004297+00:00",
+    "method": "Independent AI using the official Python MCP client over stdio",
+    "native_cli_attempt": "Model unavailable for the local CLI login. No tools were called in that attempt."
+  },
+  "id_override_rejected": true,
+  "report_status": "ok",
+  "notifications_same_session": true,
+  "report": {
+    "source": "MCP structuredContent",
+    "same_day_rows_after_replay": 2,
+    "prior_day_available": false
+  }
+}

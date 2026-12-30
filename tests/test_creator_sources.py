@@ -18,6 +18,21 @@ def response(data):
 
 
 class LearnedInputs(unittest.TestCase):
+    def test_hidden_tab_timeout_is_not_evidence_for_relearning(self):
+        spec = {"backend": "chrome", "url": "https://app.example/"}
+        policy = "STEPS = [{'menu':'#account'}, {'read':{'count':['.metric','text']}}]"
+        with (
+            patch("hcu.chrome._command", return_value=["opencli"]),
+            patch("hcu.chrome.sleep"),
+            patch("hcu.chrome.subprocess.run") as run,
+        ):
+            run.return_value.returncode = 0
+            run.return_value.stdout = b'{"pending":null,"hidden":true}'
+            with self.assertRaises(Unavailable):
+                inputs.collect(spec, policy, {})
+            run.return_value.stdout = b'{"pending":null,"hidden":false}'
+            self.assertFalse(inputs.collect(spec, policy, {})["passed"])
+
     def test_status_contains_no_private_fields_on_failure(self):
         with patch("hcu.chrome.capture", return_value={"private": "private-value", "views": "18"}):
             for strategy in [

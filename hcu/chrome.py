@@ -28,7 +28,7 @@ READ = r"""step => {
   if (location.origin !== step.at) return {error:'origin'}
   if (step.menu) {
     const e = one(step.menu)
-    if (!e) return {}
+    if (!e) return {pending:null, hidden:document.hidden}
     if (e.closest('form,a[href]') || !e.matches('[aria-haspopup]:not([aria-haspopup="false"])') ||
         e.matches(':disabled,[aria-disabled="true"]')) return {error:'menu'}
     if (e.getAttribute('aria-expanded') !== 'true') e.click()
@@ -36,21 +36,21 @@ READ = r"""step => {
   }
   if (step.follow) {
     const e = one(step.follow)
-    if (!e) return {}
+    if (!e) return {pending:null, hidden:document.hidden}
     if (!e.matches('a[href]') || e.hasAttribute('download')) return {error:'link'}
     return {target:safeURL(e.href)}
   }
   const data = {path: location.pathname}
   for (const [key,[css,attr]] of Object.entries(step.read)) {
     const e = one(css)
-    if (!e || e.matches('input,textarea,select,[contenteditable="true"]')) return {pending:key}
+    if (!e || e.matches('input,textarea,select,[contenteditable="true"]')) return {pending:key, hidden:document.hidden}
     let v = ''
     if (attr === 'text') v = e.innerText
     if (attr === 'label') v = e.getAttribute('aria-label')
     if (attr === 'title') v = e.title
     if (attr === 'href') v = safeURL(e.href)
     if (attr === 'src') v = safeURL(e.currentSrc || e.src)
-    if (!v?.trim()) return {pending:key}
+    if (!v?.trim()) return {pending:key, hidden:document.hidden}
     if (v.length > 8000) return {error:'scope'}
     data[key] = v.trim()
   }
@@ -142,7 +142,10 @@ def capture(url, source, actions, route):
     allowed = "SYSTEMROOT WINDIR TMP TEMP HOME USERPROFILE LOCALAPPDATA APPDATA PATH PATHEXT OPENCLI_DAEMON_PORT OPENCLI_PROFILE NO_PROXY LANG COMSPEC".split()
     env = {k: v for k, v in os.environ.items() if k.upper() in allowed}
     env.update(
-        OPENCLI_WINDOW="background", NODE_NO_WARNINGS="1", NO_COLOR="1", OPENCLI_BROWSER_CONNECT_TIMEOUT="10"
+        OPENCLI_WINDOW="foreground" if os.getenv("OPENCLI_WINDOW") == "foreground" else "background",
+        NODE_NO_WARNINGS="1",
+        NO_COLOR="1",
+        OPENCLI_BROWSER_CONNECT_TIMEOUT="10",
     )
 
     def call(*args):
@@ -177,6 +180,9 @@ def capture(url, source, actions, route):
                 if isinstance(value, dict) and value and "pending" not in value:
                     break
             else:
+                # Background tabs can defer rendering until visible. Preserve the verified tool.
+                if isinstance(value, dict) and value.get("hidden") is True:
+                    raise Unavailable("Chrome tab remained hidden while waiting for a control. Retry later.")
                 field = value.get("pending") if isinstance(value, dict) else None
                 if field and field in step.get("read", {}):
                     raise RuntimeError(f"Step {i}: missing or ambiguous field {field}")
