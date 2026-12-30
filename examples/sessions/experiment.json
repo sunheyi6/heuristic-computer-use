@@ -1,0 +1,108 @@
+{
+  "teaching": [
+    {
+      "attempt": 1,
+      "based_on": 0,
+      "time": "2026-12-30T13:31:25.227650+00:00",
+      "passed": 1,
+      "total": 1,
+      "regressed": [],
+      "holdout": [
+        {
+          "case": "snapshot-holdout",
+          "passed": true
+        }
+      ],
+      "promoted": true,
+      "teacher": "session-a",
+      "policy_sha256": "17df70798041d5e69834ee59d71c068fa673fc7f803eae7a826b698a1a373980",
+      "training_cases": [
+        "snapshot"
+      ]
+    },
+    {
+      "attempt": 2,
+      "based_on": 1,
+      "time": "2026-12-30T13:32:35.298032+00:00",
+      "passed": 2,
+      "total": 2,
+      "regressed": [],
+      "holdout": [
+        {
+          "case": "snapshot-holdout",
+          "passed": true
+        },
+        {
+          "case": "redesign-holdout",
+          "passed": true
+        }
+      ],
+      "promoted": true,
+      "teacher": "session-b",
+      "policy_sha256": "7423f560e75a1a8fe60ebecc28204ef89aecdfdd72effd6523a5904cea4b1723",
+      "training_cases": [
+        "snapshot",
+        "redesign"
+      ]
+    }
+  ],
+  "execution": [
+    {
+      "runner": "hcu",
+      "version": 1,
+      "case": "live",
+      "state": "READY",
+      "passed": true,
+      "errors": [],
+      "ui_calls": 1,
+      "updated_at": "2026-12-30 21:31:18",
+      "checked_rows": 20
+    },
+    {
+      "runner": "hcu",
+      "version": 1,
+      "case": "redesign",
+      "state": "NEEDS_RELEARNING",
+      "passed": false,
+      "errors": [
+        "未返回完整榜单"
+      ],
+      "ui_calls": 17,
+      "updated_at": null,
+      "checked_rows": 0
+    },
+    {
+      "runner": "standalone",
+      "version": 2,
+      "case": "redesign",
+      "state": "READY",
+      "passed": true,
+      "errors": [],
+      "ui_calls": 1,
+      "updated_at": "2026-12-30 21:14:23",
+      "checked_rows": 20
+    },
+    {
+      "runner": "standalone",
+      "version": 2,
+      "case": "live",
+      "state": "READY",
+      "passed": true,
+      "errors": [],
+      "ui_calls": 1,
+      "updated_at": "2026-12-30 21:31:18",
+      "checked_rows": 20
+    },
+    {
+      "runner": "hcu",
+      "version": 2,
+      "case": "live",
+      "state": "READY",
+      "passed": true,
+      "errors": [],
+      "ui_calls": 1,
+      "updated_at": "2026-12-30 21:34:18",
+      "checked_rows": 20
+    }
+  ]
+}

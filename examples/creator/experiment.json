@@ -1,0 +1,259 @@
+{
+  "mode": "owner-supplied data fixtures",
+  "first_session": {
+    "policy": "policies/v1.py",
+    "policy_sha256": "f8dbd6a99a77879e479f7dd2411cbb36dafb29e6e5f6e7b0fc40e269434d9b99",
+    "teacher": "creator-session",
+    "time": "2026-12-30T13:48:18.595963+00:00",
+    "attempt": 1,
+    "based_on": 0,
+    "passed": 5,
+    "total": 5,
+    "regressed": [],
+    "holdout_passed": 5,
+    "holdout_total": 5,
+    "promoted": true,
+    "trials": [
+      {
+        "case": "x-d1",
+        "passed": true,
+        "errors": [],
+        "actions": [
+          "view"
+        ]
+      },
+      {
+        "case": "yt-public",
+        "passed": true,
+        "errors": [],
+        "actions": [
+          "view"
+        ]
+      },
+      {
+        "case": "yt-d1",
+        "passed": true,
+        "errors": [],
+        "actions": [
+          "view"
+        ]
+      },
+      {
+        "case": "x-public",
+        "passed": true,
+        "errors": [],
+        "actions": [
+          "view"
+        ]
+      },
+      {
+        "case": "yt-studio",
+        "passed": true,
+        "errors": [],
+        "actions": [
+          "view"
+        ]
+      }
+    ],
+    "holdout": [
+      {
+        "case": "x-legacy",
+        "passed": true
+      },
+      {
+        "case": "yt-hidden",
+        "passed": true
+      },
+      {
+        "case": "yt-shuffled",
+        "passed": true
+      },
+      {
+        "case": "x-zero",
+        "passed": true
+      },
+      {
+        "case": "yt-studio-reordered",
+        "passed": true
+      }
+    ]
+  },
+  "replay_and_relearning": [
+    {
+      "policy": "policies/v1.py",
+      "policy_sha256": "f8dbd6a99a77879e479f7dd2411cbb36dafb29e6e5f6e7b0fc40e269434d9b99",
+      "teacher": "creator-session-replay",
+      "time": "2026-12-30T13:50:09.066783+00:00",
+      "attempt": 1,
+      "based_on": 0,
+      "passed": 5,
+      "total": 5,
+      "regressed": [],
+      "holdout_passed": 5,
+      "holdout_total": 5,
+      "promoted": true,
+      "trials": [
+        {
+          "case": "x-d1",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        },
+        {
+          "case": "yt-public",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        },
+        {
+          "case": "yt-d1",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        },
+        {
+          "case": "x-public",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        },
+        {
+          "case": "yt-studio",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        }
+      ],
+      "holdout": [
+        {
+          "case": "x-legacy",
+          "passed": true
+        },
+        {
+          "case": "yt-hidden",
+          "passed": true
+        },
+        {
+          "case": "yt-shuffled",
+          "passed": true
+        },
+        {
+          "case": "x-zero",
+          "passed": true
+        },
+        {
+          "case": "yt-studio-reordered",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "policy": "policies/v2.py",
+      "policy_sha256": "ceec97993a1ffb4325cdf37214e976a8844878033e2ab537acaca3f72235f9c5",
+      "teacher": "creator-repair",
+      "time": "2026-12-30T13:50:47.630302+00:00",
+      "attempt": 2,
+      "based_on": 1,
+      "passed": 7,
+      "total": 7,
+      "regressed": [],
+      "holdout_passed": 6,
+      "holdout_total": 6,
+      "promoted": true,
+      "trials": [
+        {
+          "case": "x-d1",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        },
+        {
+          "case": "yt-public",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        },
+        {
+          "case": "yt-d1",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        },
+        {
+          "case": "x-public",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        },
+        {
+          "case": "yt-studio",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        },
+        {
+          "case": "yt-studio-flat",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        },
+        {
+          "case": "yt-studio-unknown",
+          "passed": true,
+          "errors": [],
+          "actions": [
+            "view"
+          ]
+        }
+      ],
+      "holdout": [
+        {
+          "case": "x-legacy",
+          "passed": true
+        },
+        {
+          "case": "yt-hidden",
+          "passed": true
+        },
+        {
+          "case": "yt-shuffled",
+          "passed": true
+        },
+        {
+          "case": "x-zero",
+          "passed": true
+        },
+        {
+          "case": "yt-studio-reordered",
+          "passed": true
+        },
+        {
+          "case": "yt-studio-flat-en",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

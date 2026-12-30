@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-30",
+  "tasks": [
+    {
+      "policy": "x_chrome.py",
+      "source": "https://x.com/",
+      "goal": "从登录用户首页定位本人的公开账号，读取数字 ID、用户名、显示名、准确的粉丝数、关注数和帖子数。",
+      "attempts": [
+        {
+          "time": "2026-12-30T14:16:02.949279+00:00",
+          "attempt": 1,
+          "passed": false,
+          "actions": [
+            "follow",
+            "read"
+          ],
+          "errors": [
+            "Step 2: expected one visible match per selector"
+          ],
+          "policy_sha256": "6fa77750bef092a3650563496fb6fad00192dd3865f16f32664fa36987a69b94",
+          "independent_match": null
+        },
+        {
+          "time": "2026-12-30T14:16:49.485499+00:00",
+          "attempt": 2,
+          "passed": true,
+          "actions": [
+            "follow",
+            "read",
+            "view"
+          ],
+          "errors": [],
+          "policy_sha256": "6fa77750bef092a3650563496fb6fad00192dd3865f16f32664fa36987a69b94",
+          "independent_match": true
+        }
+      ],
+      "state": "READY"
+    },
+    {
+      "policy": "x_public.py",
+      "source": "https://api.fxtwitter.com/2/profile/id:{id}",
+      "goal": "读取并核验绑定公开数字 ID 的账号名、粉丝、关注和帖子总数。",
+      "attempts": [
+        {
+          "time": "2026-12-30T14:16:32.922769+00:00",
+          "attempt": 1,
+          "passed": true,
+          "actions": [
+            "read",
+            "view"
+          ],
+          "errors": [],
+          "policy_sha256": "5c8f23aa3439665386074b318d067aa47b8d813e2ccfcd8bd9b6d2b17ab8c39a",
+          "independent_match": true
+        }
+      ],
+      "state": "READY"
+    },
+    {
+      "policy": "youtube_chrome.py",
+      "source": "https://www.youtube.com/",
+      "goal": "从当前登录用户首页定位本人的频道，读取频道 ID、名称、当前订阅、过去 28 天观看次数、观看小时和订阅净增长。",
+      "attempts": [
+        {
+          "time": "2026-12-30T14:15:29.816435+00:00",
+          "attempt": 1,
+          "passed": true,
+          "actions": [
+            "menu",
+            "follow",
+            "read",
+            "view"
+          ],
+          "errors": [],
+          "policy_sha256": "44706ce9b164fb03d9656504764152fb033ef9273c722932038b61e9a707c14d",
+          "independent_match": true
+        }
+      ],
+      "state": "READY"
+    }
+  ],
+  "verification": {
+    "x_visible_fields": 5,
+    "x_id_checked_against": "Previous binding and public profile response",
+    "youtube_visible_fields": 6
+  },
+  "isolated": {
+    "started": "2026-12-30T22:18:10.820345+08:00",
+    "finished": "2026-12-30T22:18:24+08:00",
+    "independent_browser": true,
+    "result": "ok",
+    "exit": 0
+  },
+  "scheduled": {
+    "time": "09:00 +08:00",
+    "manual_run_finished": "2026-12-30T22:18:51+08:00",
+    "exit": 0,
+    "duplicate_rows": 0
+  },
+  "simulation": {
+    "days": 3,
+    "x_changes": [
+      32,
+      -4
+    ],
+    "youtube_changes": [
+      10,
+      -2
+    ]
+  }
+}

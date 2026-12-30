@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>订单工作台</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0; background:#f4f6fa; color:#182c3f; font:15px/1.5 "Microsoft YaHei",sans-serif; --accent:#006f63}
+  body.alt {--accent:#364daa; background:#f1f3ff}
+  body.contrast {--accent:#1c3346; background:#dee6eb}
+  header {background:#142f40; color:white; padding:18px 5vw; display:flex; align-items:center; gap:12px}
+  header::before {content:""; width:14px; height:14px; border:5px solid #64d9b8; border-radius:8px 2px}
+  main {width:min(94%,1050px); margin:32px auto}
+  h1 {font-size:26px; margin:0 0 20px}
+  h2 {font-size:19px; margin:0 0 12px}
+  button, input, select {font:inherit; color:inherit; border:1px solid #cbd6df; background:white; padding:7px 12px; border-radius:7px}
+  button {cursor:pointer; font-weight:500; white-space:nowrap}
+  button:hover:not(:disabled) {border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)}
+  button:disabled {opacity:.45; cursor:default}
+  .primary {background:var(--accent); color:white; border-color:var(--accent)}
+  .bar, footer {display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .bar {margin-bottom:16px}
+  footer {justify-content:flex-end; padding:14px}
+  .card, dialog {background:white; border:1px solid #dce3eb; border-radius:14px; overflow:auto; box-shadow:0 4px 12px #203e4e08}
+  table {border-collapse:collapse; width:100%; text-align:left; white-space:nowrap}
+  th, td {padding:15px 16px; border-bottom:1px solid #e3e9ef}
+  th {background:#edf2f6; font-size:14px; color:#475d6c}
+  td:last-child, th:last-child {text-align:right}
+  td button {font-size:14px; margin-left:7px}
+  tbody tr:hover {background:#f8fafa}
+  .compact main {margin-top:14px}
+  .compact .bar {justify-content:flex-end}
+  .compact td {padding:9px}
+  .compact td button {float:right}
+  .badge {color:#006b52; background:#e1f6ec; padding:4px 10px; border-radius:15px}
+  .pending {color:#8c5100; background:#fff0ce}
+  dialog {color:inherit; width:min(92vw,428px); padding:22px}
+  dialog::backdrop {background:#11263573}
+  .form {display:grid; gap:10px}
+  .form label {display:grid; gap:4px}
+  .form footer {padding:8px 0 0}
+  #calendar {border:1px solid #dae1e8; padding:9px; border-radius:8px}
+  #calendar .bar {justify-content:space-between; margin-bottom:6px}
+  #days {display:grid; grid-template-columns:repeat(7,1fr); gap:3px; text-align:center}
+  #days button {padding:3px; border-color:transparent; color:var(--accent)}
+  #feedback:not(:empty) {padding:12px 16px; margin-bottom:16px; border-radius:8px; background:#daf4eb; color:#105844}
+  canvas {display:block; border-radius:0; margin:auto; background:white; box-shadow:0 0 0 1px #cbd6df; cursor:crosshair}
+</style>
+<header>业务中心　 /　 操作工作台</header>
+<main>
+  <div id="feedback" role="status"></div>
+  <section id="orders" hidden>
+    <h1>订单管理</h1>
+    <form class="bar" id="filters">
+      <label for="query">订单号</label><input id="query" placeholder="输入完整订单号" autocomplete="off">
+      <button class="primary" id="search">查询</button>
+      <button type="button" id="clear">清空</button>
+    </form>
+    <div class="card">
+      <table aria-label="订单列表"><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
+      <footer>
+        <span id="summary" aria-live="polite"></span>
+        <button id="prev">上一页</button><button id="next">下一页</button>
+      </footer>
+    </div>
+  </section>
+  <section id="plot" hidden>
+    <h1>颜色定位</h1>
+    <canvas id="board" aria-label="点击目标圆点"></canvas>
+  </section>
+</main>
+<dialog id="notice" aria-labelledby="notice-title">
+  <h2 id="notice-title">工作台已更新</h2>
+  <p>布局已调整，原有数据保持不变。</p>
+  <form method="dialog"><button class="primary" id="dismiss">我知道了</button></form>
+</dialog>
+<dialog id="ticket" aria-labelledby="ticket-heading">
+  <form class="form" id="editor">
+    <h2 id="ticket-heading"></h2>
+    <label>工单标题<input name="subject" required autocomplete="off"></label>
+    <label>优先级<select name="priority"><option>普通</option><option>紧急</option></select></label>
+    <button type="button" id="pick" aria-controls="calendar">选择日期</button>
+    <div id="calendar" hidden>
+      <div class="bar">
+        <button type="button" id="back">上一月</button>
+        <strong id="month" aria-live="polite"></strong>
+        <button type="button" id="forward">下一月</button>
+      </div>
+      <div id="days"></div>
+    </div>
+    <footer>
+      <button type="button" id="cancel">取消</button>
+      <button type="submit" class="primary" id="save" disabled>提交工单</button>
+    </footer>
+  </form>
+</dialog>
+<script>
+window.mount = function (config) {
+  const $ = id => document.getElementById(id)
+  const pause = () => new Promise(resolve => setTimeout(resolve, config.delay))
+  const words = {
+    base: ['查询', '新建工单', '下载 CSV', '提交工单', '我知道了'],
+    alt: ['搜索', '创建工单', '导出 CSV', '提交', '关闭'],
+    contrast: ['查找', '添加工单', '下载表格', '保存工单', '继续']
+  }
+  const [search, create, download, save, dismiss] = words[config.skin || 'base']
+  document.body.className = config.skin + (config.compact ? ' compact' : '')
+  $('notice').close()
+  $('ticket').close()
+  $('feedback').textContent = ''
+  $('dismiss').textContent = dismiss
+  $('orders').hidden = config.task === 'tap'
+  $('plot').hidden = config.task !== 'tap'
+  if (config.dialog) $('notice').showModal()
+
+  if (config.task === 'tap') {
+    const canvas = $('board')
+    const { width, height, dots } = config.canvas
+    canvas.width = width
+    canvas.height = height
+    const ctx = canvas.getContext('2d')
+    ctx.fillStyle = 'white'
+    ctx.fillRect(0, 0, width, height)
+    for (const dot of dots) {
+      ctx.beginPath()
+      ctx.arc(dot.x, dot.y, dot.r, 0, 2 * Math.PI)
+      ctx.fillStyle = dot.color
+      ctx.fill()
+    }
+    canvas.onclick = async event => {
+      const rect = canvas.getBoundingClientRect()
+      const x = Math.floor((event.clientX - rect.left) * width / rect.width)
+      const y = Math.floor((event.clientY - rect.top) * height / rect.height)
+      await window.record({kind: 'tap', x, y})
+      $('feedback').textContent = '已记录坐标 ' + x + ', ' + y
+    }
+    return
+  }
+
+  function button(text, fn) {
+    const element = document.createElement('button')
+    element.type = 'button'
+    element.textContent = text
+    element.onclick = fn
+    return element
+  }
+
+  const labels = {id: '订单号', customer: '客户', amount: '金额', status: '状态'}
+  const fields = config.fields || Object.keys(labels)
+  $('columns').replaceChildren()
+  for (const label of [...fields.map(key => labels[key]), '操作']) {
+    const cell = document.createElement('th')
+    cell.textContent = label
+    $('columns').append(cell)
+  }
+
+  function exportRow(row) {
+    const escape = value => '"' + String(value).replaceAll('"','""') + '"'
+    const csv = 'id,customer,amount,status\r\n' +
+      [row.id, row.customer, row.amount, row.status].map(escape).join(',') + '\r\n'
+    const link = document.createElement('a')
+    link.download = row.id + '.csv'
+    link.href = URL.createObjectURL(new Blob(['\uFEFF', csv], {type: 'text/csv;charset=utf-8'}))
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+  }
+
+  const size = config.pageSize || 3
+  let page = 0, matches = config.rows
+  function render() {
+    $('rows').replaceChildren()
+    for (const row of matches.slice(page * size, (page + 1) * size)) {
+      const tr = $('rows').insertRow()
+      for (const key of fields) {
+        const span = document.createElement('span')
+        span.textContent = row[key]
+        if (key === 'status') span.className = row.status === '待处理' ? 'badge pending' : 'badge'
+        tr.insertCell().append(span)
+      }
+      tr.insertCell().append(button(create, () => edit(row.id)), button(download, () => exportRow(row)))
+    }
+    if (!matches.length) {
+      const cell = $('rows').insertRow().insertCell()
+      cell.colSpan = fields.length + 1
+      cell.textContent = '未找到订单'
+    }
+    $('summary').textContent = '共 ' + matches.length + ' 条　' + (page + 1) + ' / ' + Math.max(1, Math.ceil(matches.length / size))
+    $('prev').disabled = page === 0
+    $('next').disabled = (page + 1) * size >= matches.length
+  }
+  $('query').value = ''
+  $('search').textContent = search
+  $('prev').onclick = () => { page--; render() }
+  $('next').onclick = () => { page++; render() }
+  $('clear').onclick = () => { $('query').value = ''; $('filters').requestSubmit() }
+  $('filters').onsubmit = async event => {
+    event.preventDefault()
+    if ($('search').disabled) return
+    const query = $('query').value.trim()
+    for (const id of ['search', 'clear', 'prev', 'next']) $(id).disabled = true
+    $('rows').replaceChildren()
+    $('summary').textContent = '查询中…'
+    await pause()
+    matches = config.rows.filter(row => !query || row.id === query)
+    page = 0
+    render()
+    $('search').disabled = $('clear').disabled = false
+  }
+  render()
+
+  const pad = n => String(n).padStart(2, '0')
+  let month, date, id
+  function edit(order) {
+    id = order
+    month = new Date(config.month + '-01T12:00:00')
+    date = ''
+    $('editor').reset()
+    $('ticket-heading').textContent = create + ' · ' + id
+    $('save').disabled = true
+    $('save').textContent = save
+    $('pick').textContent = '选择日期'
+    $('calendar').hidden = true
+    $('ticket').showModal()
+  }
+  function showMonth(offset) {
+    month.setMonth(month.getMonth() + offset)
+    const ym = month.getFullYear() + '-' + pad(month.getMonth() + 1)
+    $('month').textContent = ym
+    const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
+    $('days').replaceChildren(...'日一二三四五六'.split('').map(day => {
+      const label = document.createElement('span')
+      label.textContent = day
+      return label
+    }))
+    for (let n = 1; n <= days; n++) {
+      const iso = ym + '-' + pad(n)
+      const day = button(n, () => {
+        date = iso
+        $('pick').textContent = '日期 ' + date
+        $('calendar').hidden = true
+        $('save').disabled = false
+      })
+      day.setAttribute('aria-label', iso)
+      if (n === 1) day.style.gridColumnStart = month.getDay() + 1
+      $('days').append(day)
+    }
+  }
+  $('pick').onclick = () => { showMonth(0); $('calendar').hidden = !$('calendar').hidden }
+  $('back').onclick = () => showMonth(-1)
+  $('forward').onclick = () => showMonth(1)
+  $('cancel').onclick = () => $('ticket').close()
+  $('editor').onsubmit = async event => {
+    event.preventDefault()
+    if ($('save').disabled) return
+    $('save').disabled = true
+    const fields = new FormData(event.target)
+    const title = fields.get('subject').trim()
+    const priority = fields.get('priority')
+    const payload = {kind: 'ticket', id, title, priority, date}
+    await pause()
+    await window.record(payload)
+    $('ticket').close()
+    $('feedback').textContent = '工单已提交 · ' + [id, title, priority, date].join(' · ')
+  }
+}
+</script>
+</html>

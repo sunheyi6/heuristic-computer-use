@@ -1,0 +1,12 @@
+{
+  "width": 1280,
+  "policy_sha256": "9f9b37a42330e40fc71e54c516fae5a5913880186bce8c3a5d90d62b84112a6e",
+  "run": "douyin-2026-12-30-212058.json",
+  "updated_at": "2026-12-30 21:17:25",
+  "reference_updated_at": "2026-12-30 21:17:25",
+  "errors": [],
+  "script_sha256": "30136eae73148ad465dc60c6b195aefaeac5f3ff6cdda4968e505552ea45f5c9",
+  "isolated_files": [
+    "daily.py"
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "description": "全为合成数据。d1、d2、d3 是 2026-12-27 至 29 的快照，Analytics 按太平洋时间统计，模拟晚两天可见。",
+  "cases": {
+    "x-d1": {
+      "platform": "x",
+      "user": {
+        "data": {
+          "id": "2076001000000000101",
+          "name": "墨线示例",
+          "username": "InkDemo",
+          "public_metrics": {
+            "followers_count": 1250,
+            "following_count": 91,
+            "post_count": 369
+          }
+        }
+      }
+    },
+    "x-d2": {
+      "platform": "x",
+      "user": {
+        "data": {
+          "id": "2076001000000000101",
+          "name": "墨线示例",
+          "username": "InkDemo",
+          "public_metrics": {
+            "followers_count": 1286,
+            "following_count": 95,
+            "post_count": 371
+          }
+        }
+      }
+    },
+    "x-d3": {
+      "platform": "x",
+      "user": {
+        "data": {
+          "id": "2076001000000000101",
+          "name": "墨线示例",
+          "username": "InkDemo",
+          "public_metrics": {
+            "followers_count": 1279,
+            "following_count": 94,
+            "post_count": 372
+          }
+        }
+      }
+    },
+    "x-legacy": {
+      "platform": "x",
+      "user": {
+        "data": {
+          "id": "4050000000000000722",
+          "name": "月影示例",
+          "username": "MoonDemo",
+          "public_metrics": {
+            "followers_count": 0,
+            "following_count": 0,
+            "tweet_count": 0
+          }
+        }
+      }
+    },
+    "yt-public": {
+      "platform": "youtube",
+      "channel": {
+        "items": [
+          {
+            "id": "UCdemoPublic000000000000",
+            "snippet": {
+              "title": "海风示例"
+            },
+            "statistics": {
+              "subscriberCount": "32800",
+              "hiddenSubscriberCount": false,
+              "videoCount": "120",
+              "viewCount": "5067001"
+            }
+          }
+        ]
+      }
+    },
+    "yt-hidden": {
+      "platform": "youtube",
+      "channel": {
+        "items": [
+          {
+            "id": "UCdemoHidden000000000000",
+            "snippet": {
+              "title": "云层示例"
+            },
+            "statistics": {
+              "hiddenSubscriberCount": true,
+              "videoCount": "0"
+            }
+          }
+        ]
+      }
+    },
+    "yt-shuffled": {
+      "platform": "youtube",
+      "channel": {
+        "items": [
+          {
+            "id": "UCdemoIndex0000000000000",
+            "snippet": {
+              "title": "木梯示例"
+            },
+            "statistics": {
+              "subscriberCount": "0",
+              "hiddenSubscriberCount": false,
+              "videoCount": "7",
+              "viewCount": "600"
+            }
+          }
+        ]
+      },
+      "analytics": {
+        "columnHeaders": [
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "day",
+            "columnType": "DIMENSION",
+            "dataType": "STRING"
+          },
+          {
+            "name": "subscribersLost",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "estimatedMinutesWatched",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersGained",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            83,
+            "2026-11-09",
+            1,
+            40,
+            0
+          ],
+          [
+            98,
+            "2026-11-08",
+            0,
+            45,
+            2
+          ]
+        ]
+      }
+    },
+    "yt-d1": {
+      "platform": "youtube",
+      "channel": {
+        "items": [
+          {
+            "id": "UCdemoStudio000000000000",
+            "snippet": {
+              "title": "光影示例"
+            },
+            "statistics": {
+              "subscriberCount": "8620",
+              "hiddenSubscriberCount": false,
+              "videoCount": "90",
+              "viewCount": "780219"
+            }
+          }
+        ]
+      },
+      "analytics": {
+        "columnHeaders": [
+          {
+            "name": "day",
+            "columnType": "DIMENSION",
+            "dataType": "STRING"
+          },
+          {
+            "name": "subscribersGained",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersLost",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "estimatedMinutesWatched",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            "2026-12-25",
+            15,
+            4,
+            2782,
+            8085
+          ]
+        ]
+      }
+    },
+    "yt-d2": {
+      "platform": "youtube",
+      "channel": {
+        "items": [
+          {
+            "id": "UCdemoStudio000000000000",
+            "snippet": {
+              "title": "光影示例"
+            },
+            "statistics": {
+              "subscriberCount": "8640",
+              "hiddenSubscriberCount": false,
+              "videoCount": "91",
+              "viewCount": "783567"
+            }
+          }
+        ]
+      },
+      "analytics": {
+        "columnHeaders": [
+          {
+            "name": "day",
+            "columnType": "DIMENSION",
+            "dataType": "STRING"
+          },
+          {
+            "name": "subscribersGained",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersLost",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "estimatedMinutesWatched",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            "2026-12-25",
+            15,
+            4,
+            2782,
+            8085
+          ],
+          [
+            "2026-12-26",
+            24,
+            8,
+            3450,
+            9931
+          ]
+        ]
+      }
+    },
+    "yt-d3": {
+      "platform": "youtube",
+      "channel": {
+        "items": [
+          {
+            "id": "UCdemoStudio000000000000",
+            "snippet": {
+              "title": "光影示例"
+            },
+            "statistics": {
+              "subscriberCount": "8630",
+              "hiddenSubscriberCount": false,
+              "videoCount": "93",
+              "viewCount": "787269"
+            }
+          }
+        ]
+      },
+      "analytics": {
+        "columnHeaders": [
+          {
+            "name": "day",
+            "columnType": "DIMENSION",
+            "dataType": "STRING"
+          },
+          {
+            "name": "subscribersGained",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersLost",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "estimatedMinutesWatched",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            "2026-12-25",
+            15,
+            4,
+            2782,
+            8085
+          ],
+          [
+            "2026-12-26",
+            24,
+            8,
+            3450,
+            9931
+          ],
+          [
+            "2026-12-27",
+            5,
+            13,
+            3812,
+            10101
+          ]
+        ]
+      }
+    },
+    "x-public": {
+      "platform": "x",
+      "profile": {
+        "followers": 1432,
+        "following": 137,
+        "statuses": 1234,
+        "id": "11000333444",
+        "name": "示例用户"
+      }
+    },
+    "x-zero": {
+      "platform": "x",
+      "profile": {
+        "followers": 0,
+        "following": 0,
+        "statuses": 0,
+        "id": "1500001",
+        "name": "零号样本"
+      }
+    },
+    "yt-studio": {
+      "platform": "youtube",
+      "studio": {
+        "id": "UCdemoStudio000000000000",
+        "title": "演示频道",
+        "section": "当前订阅人数\n3,203\n+12 过去 28 天内\n过去 28 天\n观看次数\t12,232\n观看时长（小时）\t18.5"
+      }
+    },
+    "yt-studio-reordered": {
+      "platform": "youtube",
+      "studio": {
+        "id": "UCexample300000000000000",
+        "title": "Studio sample",
+        "section": "Current subscribers\n101\n−9 in last 28 days\nLast 28 days\nWatch time (hours)\t0.0\nViews\t0"
+      }
+    },
+    "yt-studio-flat": {
+      "platform": "youtube",
+      "studio": {
+        "id": "UCexample900000000000000",
+        "title": "演示频道",
+        "section": "当前订阅人数\n6\n0 过去 28 天内\n过去 28 天\n观看次数\t32\n观看时长（小时）\t1.8"
+      }
+    },
+    "yt-studio-flat-en": {
+      "platform": "youtube",
+      "studio": {
+        "id": "UCexample900000000000000",
+        "title": "Archive",
+        "section": "Current subscribers\n9\n0 in the last 28 days\nLast 28 days\nWatch time (hours)\t10.2\nViews\t459"
+      }
+    },
+    "yt-studio-unknown": {
+      "platform": "youtube",
+      "studio": {
+        "id": "UCexample900000000000000",
+        "title": "空白分析",
+        "section": "当前订阅人数\n5\n过去 28 天\n观看次数\t15\n观看时长（小时）\t0.1"
+      }
+    }
+  }
+}

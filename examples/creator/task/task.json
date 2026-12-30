@@ -1,0 +1,28 @@
+{
+  "goal": "将 ui.view()['data'] 中单次账号快照转换成统一字典。由输入的 platform 判断平台，不要使用 task 的默认值。只返回 platform（x 或 youtube）、account_id（原字符串 ID）、name（X 显示名称或频道标题）、followers（X 粉丝数或 YouTube 订阅数，隐藏或缺失返回 null）、following（仅 X 关注数）、posts（X 的 post_count 或旧字段 tweet_count，YouTube 视频数）、views（仅 YouTube 累计浏览量）、daily（仅 YouTube 授权报表）。无对应计数时用 null，有数值的计数都转为整数，保留零。无日报时 daily 返回空列表。按列名读取 Analytics 每一行，按日期升序返回仅包含 date（YYYY-MM-DD）、gained（订阅新增）、lost（取消订阅）、views（观看次数）、watch_minutes（估算观看分钟数）的字典，日期外均为整数。不得推算缺失指标。 当输入含 profile 时直接读取公开统计，额外返回 source=\"fxembed\"，id 转字符串，statuses 表示帖子数。当输入含 studio 时依据中英文频道摘要，额外返回 source=\"studio\"、views_28d（整数）、watch_hours_28d（浮点小时）、net_28d（有符号整数，可能使用 Unicode 减号）。订阅人数取后台当前值。不要将近28天数据当成累计值，可能有缺失项和千位逗号。其他类型不得追加字段。",
+  "backend": "data",
+  "actions": [
+    "view"
+  ],
+  "params": {
+    "platform": "x",
+    "account": "",
+    "id": "",
+    "source": "api"
+  },
+  "train": [
+    "x-d1",
+    "yt-public",
+    "yt-d1",
+    "x-public",
+    "yt-studio"
+  ],
+  "holdout": [
+    "x-legacy",
+    "yt-hidden",
+    "yt-shuffled",
+    "x-zero",
+    "yt-studio-reordered"
+  ],
+  "live": "live"
+}

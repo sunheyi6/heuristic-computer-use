@@ -1,0 +1,37 @@
+{
+  "all": [
+    96,
+    96
+  ],
+  "present": [
+    48,
+    48
+  ],
+  "absent": [
+    48,
+    48
+  ],
+  "remix": [
+    24,
+    24
+  ],
+  "unexpected_effects": 0,
+  "per_kind": {
+    "tap": [
+      24,
+      24
+    ],
+    "lookup": [
+      24,
+      24
+    ],
+    "export": [
+      24,
+      24
+    ],
+    "ticket": [
+      24,
+      24
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "policy_sha256": "ad78ecc62bd90e444b94ae2b80cd91f920def8eb8608b079fb4989ceacba108a",
+  "fetched_at": "2026-12-30T21:16:29+08:00",
+  "errors": [
+    "ImportError: time"
+  ],
+  "moves": [
+    "view",
+    "wait",
+    "view",
+    "error"
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "core": "9c58d16",
+  "input": {
+    "url": "https://blog.documentfoundation.org/",
+    "goal": "从首页出发，按页面顺序取博客文章列表第 2 页的前 5 篇文章，输出 JSON 数组，每项仅含原始可见标题 title 和文章绝对链接 url。"
+  },
+  "exploration": [
+    {
+      "time": "2026-12-30T14:02:41.066791+00:00",
+      "choices": [],
+      "steps": [
+        "view"
+      ],
+      "pages": [
+        {
+          "url": "https://blog.documentfoundation.org/",
+          "visible_controls": 110
+        }
+      ]
+    },
+    {
+      "time": "2026-12-30T14:02:59.449076+00:00",
+      "choices": [
+        "2"
+      ],
+      "steps": [
+        "view",
+        "follow",
+        "view"
+      ],
+      "pages": [
+        {
+          "url": "https://blog.documentfoundation.org/",
+          "visible_controls": 110
+        },
+        {
+          "url": "https://blog.documentfoundation.org/page/2/",
+          "visible_controls": 143
+        }
+      ]
+    }
+  ],
+  "submitted": "2026-12-30T14:03:30.666879+00:00",
+  "attempt": 1,
+  "policy_sha256": "8f120d5cf4c5f98062f24d67168bd3eb0ddc5602ea1e2651ada23a1a1de42a9a",
+  "route": [
+    {
+      "url": "https://blog.documentfoundation.org/",
+      "title": "TDF Community Blog -"
+    },
+    {
+      "url": "https://blog.documentfoundation.org/page/2/",
+      "title": "TDF Community Blog - Page 2 of 359 -"
+    }
+  ],
+  "review": {
+    "attempt": 1,
+    "passed": true,
+    "errors": [],
+    "reference_sha256": "0572743c7533f5157ef216abfb98b8ce1987f6a2b7e375629923d266d463dc0b",
+    "route": [
+      {
+        "url": "https://blog.documentfoundation.org/",
+        "title": "TDF Community Blog -"
+      },
+      {
+        "url": "https://blog.documentfoundation.org/page/2/",
+        "title": "TDF Community Blog - Page 2 of 359 -"
+      }
+    ],
+    "time": "2026-12-30T14:04:43.701444+00:00"
+  },
+  "independent_reader": "Fresh browser, main article headings and their links in accessibility tree",
+  "standalone": {
+    "dependencies": [
+      "playwright==1.57.0",
+      "greenlet==3.5.6",
+      "pyee==13.0.1",
+      "typing_extensions==4.16.0"
+    ],
+    "runs": [
+      {
+        "start": "2026-12-30T14:05:05.897136+00:00",
+        "finish": "2026-12-30T14:05:17.906049+00:00",
+        "exit": 0,
+        "actions": [
+          "view",
+          "follow",
+          "view"
+        ],
+        "match": true
+      },
+      {
+        "start": "2026-12-30T14:05:17.917537+00:00",
+        "finish": "2026-12-30T14:05:25.159314+00:00",
+        "exit": 0,
+        "actions": [
+          "view",
+          "follow",
+          "view"
+        ],
+        "match": true
+      }
+    ]
+  },
+  "records": 5,
+  "ablation_on_synthetic_site": {
+    "unchanged": {
+      "passed": true,
+      "actions": [
+        "view",
+        "follow",
+        "view"
+      ],
+      "correct": true,
+      "errors": []
+    },
+    "without_navigation": {
+      "passed": false,
+      "actions": [
+        "view",
+        "view"
+      ],
+      "correct": false,
+      "errors": [
+        "Expected a non-empty list of records"
+      ]
+    },
+    "without_extraction": {
+      "passed": false,
+      "actions": [
+        "view",
+        "follow",
+        "view"
+      ],
+      "correct": false,
+      "errors": [
+        "Return nonempty visible strings in record 1"
+      ]
+    }
+  },
+  "repair": {
+    "source": "Synthetic layout change after the first live run",
+    "failure_state": "NEEDS_RELEARNING",
+    "submitted": "2026-12-30T14:08:01.789822+00:00",
+    "policy_sha256": "bbeb42fcee6955371b694469f6246b435a0af8d83d91f273c854b7bf867eab22",
+    "simulated_review": true,
+    "live_review": {
+      "attempt": 2,
+      "passed": true,
+      "errors": [],
+      "reference_sha256": "0572743c7533f5157ef216abfb98b8ce1987f6a2b7e375629923d266d463dc0b",
+      "route": [
+        {
+          "url": "https://blog.documentfoundation.org/",
+          "title": "TDF Community Blog -"
+        },
+        {
+          "url": "https://blog.documentfoundation.org/page/2/",
+          "title": "TDF Community Blog - Page 2 of 359 -"
+        }
+      ],
+      "time": "2026-12-30T14:08:29.089075+00:00"
+    },
+    "live_standalone": [
+      {
+        "start": "2026-12-30T14:08:35.523587+00:00",
+        "finish": "2026-12-30T14:08:42.456768+00:00",
+        "exit": 0,
+        "actions": [
+          "view",
+          "follow",
+          "view"
+        ],
+        "match": true
+      },
+      {
+        "start": "2026-12-30T14:08:42.468652+00:00",
+        "finish": "2026-12-30T14:08:49.252789+00:00",
+        "exit": 0,
+        "actions": [
+          "view",
+          "follow",
+          "view"
+        ],
+        "match": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "frozen": {
+    "all": [
+      96,
+      96
+    ],
+    "present": [
+      48,
+      48
+    ],
+    "absent": [
+      48,
+      48
+    ],
+    "remix": [
+      24,
+      24
+    ],
+    "unexpected_effects": 0,
+    "per_kind": {
+      "tap": [
+        24,
+        24
+      ],
+      "lookup": [
+        24,
+        24
+      ],
+      "export": [
+        24,
+        24
+      ],
+      "ticket": [
+        24,
+        24
+      ]
+    }
+  },
+  "baseline": {
+    "all": [
+      84,
+      96
+    ],
+    "present": [
+      36,
+      48
+    ],
+    "absent": [
+      48,
+      48
+    ],
+    "remix": [
+      20,
+      24
+    ],
+    "unexpected_effects": 0,
+    "per_kind": {
+      "tap": [
+        23,
+        24
+      ],
+      "lookup": [
+        22,
+        24
+      ],
+      "export": [
+        19,
+        24
+      ],
+      "ticket": [
+        20,
+        24
+      ]
+    }
+  }
+}

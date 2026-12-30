@@ -1,0 +1,8 @@
+{
+  "goal": "读取抖音全国热点榜前 task['limit'] 名，返回仅包含 updated_at（北京时间 YYYY-MM-DD HH:MM:SS）和 rows 的字典。rows 依榜单顺序排列，每项仅包含 rank（从 1 开始的连续整数）、title（完整话题原文）和 heat（页面显示热度原文，保留单位和加号）。缺行、榜单类型不符、时间不明或需要验证时返回 None，不得猜测补全。",
+  "actions": ["view", "wait"],
+  "params": {"limit": 20},
+  "train": ["snapshot"],
+  "holdout": ["snapshot-holdout"],
+  "live": "live"
+}

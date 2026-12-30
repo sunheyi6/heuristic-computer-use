@@ -1,0 +1,11 @@
+{
+  "x": {
+    "source": "fxembed",
+    "account": "YOUR_PUBLIC_X_HANDLE",
+    "id": "YOUR_PUBLIC_NUMERIC_X_ID"
+  },
+  "youtube": {
+    "source": "studio",
+    "account": "YOUR_YOUTUBE_CHANNEL_ID"
+  }
+}

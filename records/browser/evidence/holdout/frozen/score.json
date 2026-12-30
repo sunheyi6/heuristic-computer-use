@@ -1,0 +1,14 @@
+{
+  "policy_sha256": "952fd229df59f6d4f20dd7c43e8a6c892b6f6fe55fa17b002e99a3c66fd37ce3",
+  "chromium": "143.0.7499.4",
+  "passed": 96,
+  "total": 96,
+  "passed_by_kind": {
+    "tap": 24,
+    "lookup": 24,
+    "export": 24,
+    "ticket": 24
+  },
+  "missing_passed": 48,
+  "actions": 805
+}

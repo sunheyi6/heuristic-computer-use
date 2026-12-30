@@ -1,0 +1,159 @@
+{
+  "policy_sha256": "952fd229df59f6d4f20dd7c43e8a6c892b6f6fe55fa17b002e99a3c66fd37ce3",
+  "rounds": 3,
+  "dev": [
+    {
+      "seed": 301,
+      "kind": "tap",
+      "level": 0,
+      "missing": false
+    },
+    {
+      "seed": 302,
+      "kind": "tap",
+      "level": 0,
+      "missing": true
+    },
+    {
+      "seed": 303,
+      "kind": "lookup",
+      "level": 0,
+      "missing": false
+    },
+    {
+      "seed": 304,
+      "kind": "lookup",
+      "level": 0,
+      "missing": true
+    },
+    {
+      "seed": 305,
+      "kind": "export",
+      "level": 0,
+      "missing": false
+    },
+    {
+      "seed": 306,
+      "kind": "export",
+      "level": 0,
+      "missing": true
+    },
+    {
+      "seed": 307,
+      "kind": "ticket",
+      "level": 0,
+      "missing": false
+    },
+    {
+      "seed": 308,
+      "kind": "ticket",
+      "level": 0,
+      "missing": true
+    },
+    {
+      "seed": 309,
+      "kind": "tap",
+      "level": 1,
+      "missing": false
+    },
+    {
+      "seed": 310,
+      "kind": "tap",
+      "level": 1,
+      "missing": true
+    },
+    {
+      "seed": 311,
+      "kind": "lookup",
+      "level": 1,
+      "missing": false
+    },
+    {
+      "seed": 312,
+      "kind": "lookup",
+      "level": 1,
+      "missing": true
+    },
+    {
+      "seed": 313,
+      "kind": "export",
+      "level": 1,
+      "missing": false
+    },
+    {
+      "seed": 314,
+      "kind": "export",
+      "level": 1,
+      "missing": true
+    },
+    {
+      "seed": 315,
+      "kind": "ticket",
+      "level": 1,
+      "missing": false
+    },
+    {
+      "seed": 316,
+      "kind": "ticket",
+      "level": 1,
+      "missing": true
+    },
+    {
+      "seed": 317,
+      "kind": "tap",
+      "level": 2,
+      "missing": false
+    },
+    {
+      "seed": 318,
+      "kind": "tap",
+      "level": 2,
+      "missing": true
+    },
+    {
+      "seed": 319,
+      "kind": "lookup",
+      "level": 2,
+      "missing": false
+    },
+    {
+      "seed": 320,
+      "kind": "lookup",
+      "level": 2,
+      "missing": true
+    },
+    {
+      "seed": 321,
+      "kind": "export",
+      "level": 2,
+      "missing": false
+    },
+    {
+      "seed": 322,
+      "kind": "export",
+      "level": 2,
+      "missing": true
+    },
+    {
+      "seed": 323,
+      "kind": "ticket",
+      "level": 2,
+      "missing": false
+    },
+    {
+      "seed": 324,
+      "kind": "ticket",
+      "level": 2,
+      "missing": true
+    }
+  ],
+  "environment": {
+    "browser.py": "3ab677c09095cce87c8887f62d8ead3f9b002cc9595d85a017fa535cf60d769a",
+    "policy_worker.py": "2ce87535b0aa2a8cf1af6dc846859d1bbe32767be0ac7e5bdd0aa911ab7fb4b2",
+    "cases.py": "3112f1e71730c2aebbfe4564aa7c28237cb11479da83a5add9fcd1367356aa86",
+    "workbench.html": "dc78adde8b382b3ab8e23ec5d87ce43dbaee59017fb801a2fb229be05cb42e73",
+    "experiment.py": "68a12f07dc02fc4c55f99ec953a5161b1c376160b8ba8dda5d443ead6d745375",
+    "verify.py": "ae7a631e45c585611e71ded1a898abfcde0b61bacfced79f1b3712edf274e396"
+  },
+  "compact_accepted": true
+}
