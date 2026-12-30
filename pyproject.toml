@@ -4,10 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "heuristic-computer-use"
-version = "0.1.0"
+version = "0.2.0"
 description = "Teach, verify and run browser tasks with model-independent Python policies"
 requires-python = ">=3.11"
 dependencies = ["playwright==1.57.0"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.30,<2", "anyio>=4,<5", "jsonschema>=4.20,<5"]
 
 [project.scripts]
 hcu = "hcu.cli:main"

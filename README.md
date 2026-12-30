@@ -36,6 +36,16 @@ python runs/articles-v1/run.py --output runs/articles.json --failure-log runs/fa
 
 Schedule the last command with your operating system. Check its exit code before using the output. For a layout failure, run `hcu relearn articles --failure runs/failure.json`, give the task to an AI again, verify and export a new version.
 
+## Let another AI use a verified task
+
+Install the optional server with `python -m pip install ".[mcp]"`. Configure a trusted local MCP client to launch this stdio command, using absolute paths.
+
+```sh
+/path/to/python -m hcu --home /path/to/workspace mcp
+```
+
+Each verified read-only task appears under its task name. When teaching or repair changes the list, the server notifies connected clients. The browser runs locally. The client receives the task goal and successful result fields, so share only a dedicated workspace or append `--only articles`. For single-account tasks append `--pin account_id` to check the identity on every read. See the [Skill](skills/hcu-teach/SKILL.md) and [X and YouTube handoff](https://github.com/sunheyi6/heuristic-computer-use/tree/experiments/examples/creator/learned/mcp).
+
 ## What ships
 
 | Where | Contents |
@@ -88,6 +98,16 @@ python runs/articles-v1/run.py --output runs/articles.json --failure-log runs/fa
 ```
 
 用系统定时任务执行最后一行。先检查退出码，再使用输出文件。网站改版导致执行失败时，运行 `hcu relearn articles --failure runs/failure.json`，让 AI 接手重学，重新验收并导出新版本。
+
+### 让另一个 AI 使用已学会的任务
+
+运行 `python -m pip install ".[mcp]"` 安装可选服务。在可信的本地 MCP 客户端中配置以下 stdio 启动命令，两个路径都用绝对路径。
+
+```sh
+/path/to/python -m hcu --home /path/to/workspace mcp
+```
+
+已验收的只读任务会以任务名自动注册。教学和重学改变工具列表时，服务会通知客户端。浏览器在本地运行，客户端可以看到目标描述和成功返回的字段。建议使用独立工作区，或追加 `--only articles` 限定任务。单账号任务可以追加 `--pin account_id`，每次都核对身份。详见[教学 Skill](skills/hcu-teach/SKILL.md)和 [X、YouTube 跨会话调用示例](https://github.com/sunheyi6/heuristic-computer-use/tree/experiments/examples/creator/learned/mcp)。
 
 ### 下载内容
 

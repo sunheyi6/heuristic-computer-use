@@ -21,6 +21,10 @@ def parser():
         cmd.add_argument("task")
         return cmd
 
+    mcp = commands.add_parser("mcp", help="Serve verified read-only tasks over MCP stdio")
+    mcp.add_argument("--only", nargs="+", metavar="NAME", help="Expose only these task names")
+    mcp.add_argument("--pin", metavar="FIELD", help="Require this field to match the verified single row")
+
     init = command("init", "Start from a homepage and goal, or pin an owner-provided template")
     start = init.add_mutually_exclusive_group(required=True)
     start.add_argument("--from", dest="template", type=Path)
@@ -69,6 +73,19 @@ def parser():
 
 
 def dispatch(args):
+    if args.command == "mcp":
+        from importlib.util import find_spec
+
+        if find_spec("mcp") is None:
+            raise ValueError('Install MCP support with python -m pip install ".[mcp]"')
+        from .mcp_server import serve
+
+        if args.pin is not None and not args.pin.strip():
+            raise ValueError("Expected a nonempty identity field")
+        for name in args.only or []:
+            task_path(args.home, name)
+        serve(args.home.resolve(), args.only, args.pin)
+        return 0
     root = task_path(args.home, args.task)
     op = args.command
     if op == "init":
