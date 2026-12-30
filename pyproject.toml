@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heuristic-computer-use"
+version = "0.1.0"
+description = "Teach, verify and run browser tasks with model-independent Python policies"
+requires-python = ">=3.11"
+dependencies = ["playwright==1.57.0"]
+
+[project.scripts]
+hcu = "hcu.cli:main"
+
+[tool.setuptools]
+packages = ["hcu"]
+
+[tool.ruff]
+line-length = 110
