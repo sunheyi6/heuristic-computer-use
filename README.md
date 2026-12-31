@@ -46,6 +46,18 @@ Install the optional server with `python -m pip install ".[mcp]"`. Configure a t
 
 Each verified read-only task appears under its task name. When teaching or repair changes the list, the server notifies connected clients. The browser runs locally. The client receives the task goal and successful result fields, so share only a dedicated workspace or append `--only articles`. For single-account tasks append `--pin account_id` to check the identity on every read. See the [Skill](skills/hcu-teach/SKILL.md) and [X and YouTube handoff](https://github.com/sunheyi6/heuristic-computer-use/tree/experiments/examples/creator/learned/mcp).
 
+## When it is worth it
+
+This is not a way to make one computer task faster. It pays off when the same task has to run many times between two changes to a page, and each of those runs would otherwise need a model.
+
+The costs are: teaching once, teaching again when the layout changes (a saved failure record makes that shorter), and checking that a result is still the one you asked for.
+
+- **Good fit:** the same task daily or weekly, on a page that changes every few months.
+- **Wait:** a page under active development that is edited most days. Teaching it while it churns costs more than it saves; teach it once it settles, and only the parts your script depends on.
+- **Not worth it:** one-off tasks, tasks whose target changes every time, or anything with side effects. Let a model do it live.
+
+Teaching once is not a permanent proof of correctness. Each run is checked: the exported program exits non-zero and writes a failure log when the page no longer matches, and you hand that log to `hcu relearn` for a new teaching round. A change in meaning that still parses cannot be caught this way, only the fields you asked for can be reported.
+
 ## What ships
 
 | Where | Contents |
@@ -108,6 +120,18 @@ python runs/articles-v1/run.py --output runs/articles.json --failure-log runs/fa
 ```
 
 已验收的只读任务会以任务名自动注册。教学和重学改变工具列表时，服务会通知客户端。浏览器在本地运行，客户端可以看到目标描述和成功返回的字段。建议使用独立工作区，或追加 `--only articles` 限定任务。单账号任务可以追加 `--pin account_id`，每次都核对身份。详见[教学 Skill](skills/hcu-teach/SKILL.md)和 [X、YouTube 跨会话调用示例](https://github.com/sunheyi6/heuristic-computer-use/tree/experiments/examples/creator/learned/mcp)。
+
+### 什么时候用、什么时候别用
+
+它不是让一次电脑操作变快，而是在两次页面变化之间、同一个任务要白跑很多次时才有收益；这些运行本来每次都得叫模型。
+
+成本在三处：教一次；页面改版后重学一次（有失败记录会更快）；每次运行都要核对结果是不是你要的。
+
+- **适合：** 同一任务每天或每周跑，页面几个月才变一次。
+- **先别教：** 正在密集开发、天天改的页面。边改边教，维护比省下来的多；等稳定了再教，而且只教脚本依赖的那部分。
+- **不划算：** 一次性的、每次目标都不一样的、带写操作副作用的。直接让模型当场做更便宜。
+
+教一次不等于永远正确。每次运行都在验：页面不再匹配时，导出的程序会以非零退出码结束并写出失败日志，把它交给 `hcu relearn` 再教一轮。改版后还能解析、但含义变了的情况，这套方法抓不到，只保证你指定的那些字段。
 
 ### 下载内容
 
